@@ -836,7 +836,10 @@ public class ElmProt
 						break;
 
 					case NODATA:
-						setStatus(STAT.NODATA);
+						// Not while initializing: that status is what tells the end of the
+						// queued init commands from any other, and losing it left the link
+						// waiting for the car for good.
+						if (status != STAT.INITIALIZING) { setStatus(STAT.NODATA); }
 						// re-queue next data item
 						if (service != OBD_SVC_NONE)
 						{
