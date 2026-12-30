@@ -1,77 +1,38 @@
-# 点検 tenken — Car Check
+<img src="screenshots/icon.png" width="96" alt="">
 
-What the check-engine light is on for, read from the car through a Bluetooth OBD-II adapter
-— on an E Ink phone, in black and white, in words rather than symbols.
+# Car Check
 
-*Tenken* is an inspection: the ordinary word for going over a machine to see what is wrong
-with it.
-
-Built for the [Mudita Kompakt](https://mudita.com/products/kompakt/), whose 4.3" panel has
-sixteen grays, a slow redraw, and is read in a parking lot as often as in a garage.
-
-## Screenshots
+See why the check-engine light is on, in words, read from the car through a Bluetooth OBD-II adapter. For the [Mudita Kompakt](https://mudita.com/products/kompakt/) and other E Ink devices with Android 12 or later.
 
 | | | | |
 |---|---|---|---|
 | ![Trouble codes](screenshots/01-codes.png) | ![A refused clear](screenshots/02-refused.png) | ![Live data](screenshots/03-live.png) | ![Freeze frame](screenshots/04-freeze.png) |
 
-## What it reads
+## Features
 
-- **Trouble codes**, each with its meaning and what kind it is, said in words: *stored*
-  (confirmed, and lighting the lamp), *pending* (seen once, not yet confirmed), or
-  *permanent* (kept by the car until it has seen for itself that the fault is gone). Whether
-  the check-engine light is on is the first line.
-- **Clearing the codes**, on a row you tap twice (the one thing it asks the car to change;
-  everything else only reads), which warns that the emissions readiness goes with them. If the car refuses — and most refuse with the engine running — it says
-  so and why, rather than leaving the old codes on the screen as though nothing had been
-  asked.
-- **Live data**: engine speed, coolant, fuel trims, load, and whatever else the car
-  offers, updated once a second, with the readiness monitors after them.
-- **The freeze frame**: the engine as it was when the first stored code was set.
-- **Vehicle information**, where the car reports it: its identity number and calibrations.
-- **After a scan**, Remind me adds an event to the calendar, and Keep sends the codes to
-  Memo as a note, when that app is installed.
+- **Trouble codes:** each with its meaning, and whether it is stored, pending or permanent.
+- **Clearing codes:** tap twice; if the car refuses, it says why.
+- **Live data:** engine speed, coolant, fuel trims, load and whatever else the car offers.
+- **Freeze frame:** the engine as it was when the first stored code was set.
+- **Vehicle information:** identity number and calibrations, where the car reports them.
+- **Keep a record:** add a calendar reminder, or send the codes to Memo as a note.
+- **Your units:** metric or US, with a dark mode.
 
-Metric or US units. Dark mode, from its own switch in Settings, or following the phone's dark
-setting.
+Everything it does, in detail: [the guide](docs/GUIDE.md).
 
-## What it needs
+## Good to know
 
-Android 12 or newer, and a **Bluetooth ELM327 adapter** — the small plug-in kind sold under a
-dozen names —
-**paired in the phone's own Bluetooth settings** first. Most take the PIN 1234. Choose it
-once in the app and it is remembered.
+- Needs a Bluetooth ELM327 adapter, paired in the phone's Bluetooth settings first. Bluetooth Low Energy and Wi-Fi adapters are not supported.
+- It reads the standard OBD-II codes. Airbags, ABS and other maker-specific systems are out of reach.
+- Readings can be wrong. Do not rely on them for repairs or safety; have faults checked by a mechanic. Do not use it while driving.
 
-Classic Bluetooth only. The adapters that speak Bluetooth Low Energy, and the Wi-Fi ones,
-are not supported.
+## Install
 
-It reads the diagnostics every car has had to offer since OBD-II: the standard codes and
-readings. What a maker keeps for its own dealer tools — airbags, ABS, anything
-manufacturer-specific beyond a code's number — is out of its reach.
+Download [tenken.apk](https://github.com/wanderwildwood/tenken/releases/latest/download/tenken.apk) and open it on the phone. For updates, use [InkWell](https://github.com/kongeskog/inkwell) or [Obtainium](https://github.com/ImranR98/Obtainium).
 
-## What it does not do
+## Privacy
 
-There is no account, no history and no network. The app holds nothing between one run and
-the next except which adapter you chose, which units, whether dark mode is on, and whether
-you turned down the Bluetooth permission. When Home is installed, it reads Home's dark mode
-switch and sends Home nothing. What the car says stays on the phone; see
-[PRIVACY.md](PRIVACY.md).
-
-## Getting it, and keeping it
-
-Download <https://github.com/wanderwildwood/tenken/releases/latest/download/tenken.apk> and
-sideload it. That address always points at the newest release, and every release publishes a
-`.sha256` beside the APK if you would rather check than trust.
-
-For updates without doing this by hand, add this repository to
-[Obtainium](https://github.com/ImranR98/Obtainium):
-
-    https://github.com/wanderwildwood/tenken
-
-It will offer each new release as it appears. **The application id is settled** — updates
-install over what you have, keeping your settings and anything the app has stored.
-
-Questions, ideas, or just saying hello: the wander the dev Discord, <https://discord.gg/UMW8yJg7dQ>
+It has no internet permission, so what the car says stays on the phone unless you press to hand the codes to your calendar or Memo. There is no account, no analytics and no crash reporting. The full list is in the [privacy policy](PRIVACY.md).
 
 ## Building
 
@@ -79,38 +40,10 @@ Questions, ideas, or just saying hello: the wander the dev Discord, <https://dis
 ./gradlew assembleRelease
 ```
 
-A release is signed by a keystore in `signing/`, which is not in this repository. Without
-it the release APK builds **unsigned** and will not install anywhere — there is no
-fallback key by design.
+Without a signing key of your own in `signing/`, the APK comes out unsigned.
 
-`./gradlew :library:test :app:testDebugUnitTest` runs the tests. Most of them drive the
-real protocol against a simulated ELM327 in `obd/FakeElm.kt`, which answers the way a car
-with a stored code and a pending one does, and refuses the first request to clear them the
-way a running engine does. Debug builds offer it as an adapter, so the whole app can be
-tried on an emulator; release builds do not carry it.
+## Credits and license
 
-## Credit
+After [AndrOBD](https://github.com/fr3ts0n/AndrOBD) by fr3ts0n, whose protocol library and tables of codes and readings, with their translations, it carries (GPL version 2 or later). Interface with Mudita's [MMD](https://github.com/mudita/MMD), icons from [Material Symbols](https://fonts.google.com/icons) (Apache 2.0).
 
-After [AndrOBD](https://github.com/fr3ts0n/AndrOBD) by fr3ts0n, whose protocol library
-this carries as it is in `library/`: the ELM327 conversation, the OBD services, and the
-tables of what every reading and every trouble code means, with their translations. Only
-its desktop screens were left out.
-
-The interface is a rebuild rather than a reskin: Jetpack Compose against
-[MMD](https://github.com/mudita/MMD), Mudita's E Ink component library, where the original
-is Android views with gauges and charts.
-
-Icons are [Material Symbols](https://fonts.google.com/icons), Apache License 2.0.
-
-**Licenses** in the app's About opens a page that lists the app and then every library it is built with, each with its author, website and full license text; the app's own entry carries the GPL, so none of it depends on this repository.
-
-## License
-
-GNU General Public License, version 3 only (GPL-3.0-only). See [LICENSE](LICENSE).
-
-Copyright © wander wildwood.
-
-This program incorporates AndrOBD, Copyright © fr3ts0n, whose files are licensed under the
-GNU General Public License version 2 or, at your option, any later version. The app takes
-that option at version 3, so the app as a whole is GPL-3.0-only; AndrOBD's own files keep
-their own license and notices.
+[GPL-3.0-only](LICENSE). Questions and ideas: [Discord](https://discord.gg/UMW8yJg7dQ).
