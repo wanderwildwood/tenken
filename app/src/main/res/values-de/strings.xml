@@ -1,0 +1,144 @@
+<resources>
+    <!-- The app's name on the launcher. A plain description of what it does -->
+    <string name="app_name">Car Check</string>
+
+    <string name="cd_close">Schließen</string>
+    <string name="cd_settings">Einstellungen</string>
+    <string name="cd_about">Über</string>
+    <string name="cd_more">Mehr</string>
+
+    <!-- Home: where the connection stands. %1$s is the adapter's own Bluetooth name -->
+    <string name="home_no_adapter">Kopple den Adapter in den Bluetooth-Einstellungen des Telefons und wähle ihn dann hier aus. Die meisten brauchen die PIN 1234.</string>
+    <string name="home_not_connected">Nicht mit %1$s verbunden.</string>
+    <string name="home_connecting">Verbinde mit %1$s…</string>
+    <string name="home_asking">%1$s ist verbunden. Frage das Auto…</string>
+    <string name="home_silent">%1$s ist verbunden, aber das Auto antwortet nicht. Ist die Zündung an?</string>
+    <string name="home_ready">Spreche über %1$s mit dem Auto.</string>
+    <string name="home_failed">%1$s nicht erreichbar. Ist er eingesteckt und die Zündung an?</string>
+    <string name="home_lost">Verbindung zu %1$s verloren.</string>
+    <string name="home_bluetooth_off">Bluetooth ist aus.</string>
+    <string name="home_no_permission">Die App braucht die Bluetooth-Berechtigung, um den Adapter zu erreichen, und für nichts anderes.</string>
+
+    <string name="home_connect">Verbinden</string>
+    <string name="home_disconnect">Trennen</string>
+    <string name="home_choose_adapter">Adapter wählen</string>
+    <string name="home_permission_blocked">Die Bluetooth-Berechtigung wurde abgelehnt, und Android fragt nicht mehr danach. Erlaube sie in den App-Einstellungen unter Berechtigungen und komm dann zurück.</string>
+    <string name="home_open_app_settings">App-Einstellungen öffnen</string>
+    <string name="home_allow">Bluetooth erlauben</string>
+    <string name="home_open_bluetooth">Bluetooth-Einstellungen öffnen</string>
+
+    <!-- Home: the four things the car can be asked for -->
+    <string name="home_codes">Fehlercodes</string>
+    <string name="home_live">Live-Daten</string>
+    <string name="home_freeze">Freeze Frame</string>
+    <string name="home_info">Fahrzeuginformationen</string>
+
+    <!-- Trouble codes -->
+    <string name="codes_lamp_on">Die Motorkontrollleuchte ist an.</string>
+    <string name="codes_lamp_off">Die Motorkontrollleuchte ist aus.</string>
+    <string name="codes_reading">Lese die Codes…</string>
+    <string name="codes_none">Keine Fehlercodes.</string>
+    <string name="codes_kind_stored">Gespeichert</string>
+    <string name="codes_kind_pending">Ausstehend — einmal gesehen, noch nicht bestätigt</string>
+    <string name="codes_kind_permanent">Dauerhaft — das Auto löscht diesen selbst, sobald der Fehler weg ist</string>
+    <string name="codes_read_again">Noch einmal lesen</string>
+    <string name="codes_clear">Codes löschen</string>
+    <!-- The armed state of the row above: a second tap clears. The warning takes the dash, the prompt the semicolon -->
+    <string name="codes_clear_armed">Löschen — dabei wird auch die Abgasbereitschaft zurückgesetzt; tippe noch einmal</string>
+    <string name="codes_clearing">Lösche…</string>
+    <string name="codes_cleared">Gelöscht.</string>
+    <string name="codes_refused_running">Das Auto wollte sie nicht löschen. Die meisten tun das nur bei Zündung an und Motor aus.</string>
+    <string name="codes_refused_unsupported">Das Auto wollte sie nicht löschen. Es nimmt diese Anfrage von dieser Art von Werkzeug nicht an.</string>
+    <!-- %1$s is the number the car gave as its reason, in hexadecimal, like 0x31 -->
+    <string name="codes_refused_other">Das Auto wollte sie nicht löschen und nannte als Grund %1$s.</string>
+    <!-- After a scan, under the three dots: a reminder in the calendar, and the codes kept in Notes -->
+    <string name="codes_remind_me">Erinnere mich</string>
+    <string name="codes_keep_in_notes">In Memo ablegen</string>
+    <!-- The reminder's title in the calendar -->
+    <string name="codes_reminder_title">Auto: Motorkontrollleuchte-Codes</string>
+    <!-- The note's title in Notes. %1$s is the day of the scan, like "Oct 17, 2026" -->
+    <string name="codes_note_title">Autocheck, %1$s</string>
+    <string name="codes_no_answer">Das Auto hat nicht gesagt, ob es sie gelöscht hat. Erneutes Lesen zeigt, was gilt.</string>
+
+    <!-- The pages of numbers -->
+    <string name="readings_waiting">Warte auf das Auto…</string>
+    <!-- Above the numbers on a readings page once the car has stopped answering -->
+    <string name="readings_silent">Das Auto antwortet nicht mehr. Das sind die letzten Werte, die es geliefert hat.</string>
+    <string name="freeze_note">Der Motorzustand, als der erste gespeicherte Code gesetzt wurde.</string>
+    <string name="live_none">Das Auto sendet keine Live-Daten.</string>
+    <string name="freeze_none">Es gibt kein Freeze Frame. Ein Auto behält es nur, solange ein Code gespeichert ist.</string>
+    <string name="info_none">Das Auto meldet nichts dazu.</string>
+    <string name="not_talking">Keine Verbindung zum Auto.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_adapter">Adapter</string>
+    <string name="settings_not_chosen">Nicht gewählt</string>
+    <string name="settings_units">Einheiten</string>
+    <string name="settings_units_metric">Metrisch</string>
+    <string name="settings_units_us">US</string>
+
+    <!-- Choosing the adapter from the phone's paired devices -->
+    <string name="adapter_title">Adapter</string>
+    <string name="adapter_no_permission">Die App braucht die Bluetooth-Berechtigung, bevor sie die gekoppelten Adapter auflisten kann.</string>
+    <string name="adapter_permission_blocked">Die Bluetooth-Berechtigung wurde abgelehnt, und Android fragt nicht mehr danach. Erlaube sie in den App-Einstellungen unter Berechtigungen.</string>
+    <string name="adapter_bluetooth_off">Bluetooth ist aus. Schalte es ein und wähle dann den Adapter.</string>
+    <string name="adapter_none">Noch nichts gekoppelt. Kopple den Adapter zuerst in den Bluetooth-Einstellungen des Telefons; die meisten brauchen die PIN 1234.</string>
+    <string name="adapter_in_use">%1$s, in Verwendung</string>
+    <string name="adapter_close">Schließen</string>
+
+    <!-- About dialog. Keep the names of the app, people, projects and licences as they are -->
+    <string name="about_title">Car Check %1$s</string>
+    <string name="about_what">Liest aus, warum die Motorkontrollleuchte an ist, und zwar über einen Bluetooth-OBD-II-Adapter. Jeder Code gibt an, ob er gespeichert oder nur ausstehend ist, und beim Löschen sagt dir die App, wenn das Auto sich weigert.</string>
+    <string name="about_privacy_head">Datenschutz</string>
+    <string name="about_privacy">Was das Auto meldet, bleibt auf diesem Telefon. Die App hat keinen Internetzugang, daher wird nichts irgendwohin gesendet und nichts über dich gesammelt. Die einzige Berechtigung, um die sie bittet, ist Bluetooth, um mit dem von dir gekoppelten Adapter zu sprechen. Sie merkt sich nur, welchen Adapter du gewählt hast, deine Einheiten, ob der Dunkelmodus an ist und ob du die Bluetooth-Berechtigung abgelehnt hast. Wenn Home installiert ist, fragt sie Home, ob der Dunkelmodus an ist, und sendet ihm nichts. Wenn du nach einem Scan „Erinnere mich“ oder „In Memo ablegen“ wählst, gehen die Codes an die Kalender- oder Memo-App auf diesem Telefon und nirgendwohin sonst. Es gibt keine Werbung, keine Analysen und kein Tracking. „Feed the llamas“ in Über öffnet eine Spenden-Website (square.link) in deinem Browser, und nur wenn du darauf tippst. Die App sendet dorthin nichts; wenn du spendest, wird die Zahlung auf dieser Seite von Square abgewickelt, nicht von dieser App.</string>
+    <string name="about_terms_head">Bedingungen</string>
+    <string name="about_terms">Diese App ist freie Software unter der GNU General Public License, Version 3, nur diese. Sie kommt ohne Gewährleistung: Nutzung auf eigenes Risiko. Eine Spende über „Feed the llamas“ ist freiwillig und schaltet nichts frei: Die App ist mit und ohne dieselbe.</string>
+    <string name="about_disclaimer_head">Diagnose und Sicherheit</string>
+    <string name="about_disclaimer">Was die App zeigt, sind Informationen, die über einen Adapter vom eigenen Computer deines Autos gelesen wurden, und sie können falsch sein. Verlasse dich nicht darauf für Reparaturen oder Sicherheitsentscheidungen; lass Fehler von einer Werkstatt prüfen. Die App liest nur; das Einzige, worum sie das Auto je bittet zu ändern, ist das Löschen der Codes, und nur wenn du zweimal auf „Codes löschen“ tippst. Benutze sie nicht während der Fahrt.</string>
+    <string name="about_sources_head">Was sie liest</string>
+    <string name="about_sources">Sie liest die Standard-OBD-II-Diagnose über einen ELM327-Adapter. Was ein Hersteller für seine eigenen Werkzeuge zurückhält, bleibt ihr verborgen.</string>
+    <string name="about_after">Nach AndrOBD von fr3ts0n, dessen ELM327-Protokoll und Tabellen für Codes und Messwerte sie mitbringt.</string>
+    <!-- The donation link label, beside a drawing of a llama. A fixed phrase: a verb and an object, so the reader knows what pressing it does -->
+    <string name="about_feed_the_llamas">Feed the llamas</string>
+    <!-- Button that closes the About dialog -->
+    <string name="about_close">Schließen</string>
+    <!-- Licences page, opened from About -->
+    <string name="about_licences">Lizenzen</string>
+    <string name="licences_title">Lizenzen</string>
+    <string name="licences_source_head">Quellcode</string>
+    <string name="licences_no_text">%s braucht hier keinen Lizenztext.</string>
+    <string name="licences_licence">Car Check ist freie Software unter der GNU General Public License, Version 3, nur diese (GPL-3.0-only), Urheberrecht wander wildwood für das hier Geschriebene, soweit es das Werk zulässt, auf dem sie aufbaut. Dieses Werk behält seine eigene Lizenz und seine Urheber behalten ihr Urheberrecht, unten aufgeführt.</string>
+    <string name="licences_back">Zurück</string>
+    <string name="about_no_browser_address">Kein Browser installiert. Die Adresse ist %1$s.</string>
+    <string name="home_safety_line">Nicht während der Fahrt benutzen. Was sie zeigt, kann falsch sein.</string>
+    <string name="licences_full_head">Vollständige Texte</string>
+    <string name="licences_full_gpl">GNU General Public License v3 (vollständiger Text)</string>
+    <string name="licences_full_apache">Apache License 2.0 (vollständiger Text)</string>
+    <string name="licences_full_ofl">SIL Open Font License 1.1 (vollständiger Text)</string>
+    <!-- shared-about: contact row + privacy section (edit in /opt/projects/shared-about) -->
+    <string name="about_write_to">An %1$s schreiben</string>
+    <string name="about_no_mail_app">Keine E-Mail-App installiert. Die Adresse ist %1$s.</string>
+    <!-- shared-about: what a screen reader says for an About drawer, the heading passed in -->
+    <string name="about_open_drawer">%1$s öffnen</string>
+    <string name="about_close_drawer">%1$s schließen</string>
+    <string name="about_intro_head">Was sie tut</string>
+    <string name="about_contact_head">Kontakt</string>
+    <string name="about_links_head">Links</string>
+    <string name="privacy_who_title">Wer wir sind</string>
+    <string name="privacy_who">Diese App wird von wander wildwood gemacht, einem unabhängigen Entwickler: eine Person, kein Unternehmen. Damit ist wander wildwood verantwortlich für alles, was die App selbst verarbeitet, und das ist sehr wenig: Was du eingibst, bleibt auf diesem Telefon, außer du sendest es selbst irgendwohin, und beim Entwickler kommt nichts an.</string>
+    <string name="privacy_contact_title">Kontaktaufnahme</string>
+    <string name="privacy_contact">Schreibe an email@wanderthe.dev, wegen deiner Daten oder wegen allem anderen.</string>
+    <string name="privacy_rights_title">Deine Rechte</string>
+    <string name="privacy_rights">Nach der DSGVO kannst du verlangen, die über dich gespeicherten Daten einzusehen, sie berichtigen oder löschen zu lassen, ihre Verwendung einzuschränken oder ihr zu widersprechen, eine Kopie mitzunehmen, eine Einwilligung zu widerrufen und dich bei einer Datenschutzaufsichtsbehörde zu beschweren. Da die App das Gespeicherte nur auf deinem Telefon hält, kannst du das meiste selbst tun: einen anderen Adapter oder andere Einheiten in den Einstellungen wählen, die App-Daten in Androids Einstellungen löschen oder die App deinstallieren.</string>
+    <string name="privacy_basis_title">Rechtsgrundlage und Speicherdauer</string>
+    <string name="privacy_basis">Die App gibt dem Entwickler keine personenbezogenen Daten, daher braucht der Entwickler dafür keine Rechtsgrundlage nach der DSGVO. Was die App auf diesem Telefon tut, tut sie für dich und deinen eigenen Gebrauch.</string>
+    <string name="privacy_kept">Was die App auf diesem Telefon speichert, bleibt, bis du es löschst, die App-Daten in Androids Einstellungen löschst oder die App deinstallierst. Alles, was außerhalb der App gespeichert, geteilt oder synchronisiert wird, bleibt dort, bis es dort entfernt wird.</string>
+    <string name="legal_updated">Zuletzt aktualisiert am 29. Dezember 2026.</string>
+    <!-- /shared-about -->
+    <string name="settings_dark">Dunkelmodus</string>
+    <string name="settings_dark_on">An</string>
+    <string name="settings_dark_off">Aus</string>
+    <string name="page_arrow_previous">Vorherige Seite</string>
+    <string name="page_arrow_next">Nächste Seite</string>
+</resources>
